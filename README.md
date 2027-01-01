@@ -17,7 +17,7 @@ Keep decisions, notes and unfinished tasks in a local SQLite notebook. Start wit
 | Claude Desktop chat | Ask Claude to recall a decision or save a note using MCP tools. |
 | Cursor and other text-based assistants | Review and paste a [Markdown handoff](docs/example.md). |
 
-**First testers wanted.** Try the sample project, share two entries with a fresh chat and [tell us how it went](https://github.com/serg8989/AgentMemory/issues/1). Fictional data is enough.
+**First testers wanted.** [Try the browser demo](https://serg8989.github.io/AgentMemory/#demo) without installing anything. Paste the sample decision and task into a new chat. Ask what to test next. Did it remember both? [Share a quick report](https://github.com/serg8989/AgentMemory/issues/new?template=first-run.yml) or [leave a comment](https://github.com/serg8989/AgentMemory/issues/1).
 
 ![AgentMemory dashboard showing a fictional reading app and its handoff preview](docs/dashboard.png)
 

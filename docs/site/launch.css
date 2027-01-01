@@ -48,6 +48,8 @@ pre{font:14px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere
 #copy:hover{background:#4669e1;color:#fff}
 #copy:disabled{cursor:default;opacity:.5}
 .demo small{text-align:center;font-size:12px}
+.report{margin-top:15px;padding-top:13px;border-top:1px solid #324561;text-align:center;color:var(--mint);font-size:14px;font-weight:600}
+.report a:hover{text-decoration:underline;text-underline-offset:4px}
 .light{background:#f4f7fb;color:#12203a}
 .light p{color:#485971;font-size:17px}
 .light .eyebrow,.link{color:#294dcc}

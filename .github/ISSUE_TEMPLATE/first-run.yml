@@ -1,0 +1,43 @@
+name: First try · Первый запуск
+description: Tell us what worked or where you got stuck. Можно ответить на русском.
+title: "[Feedback] First try / Первый запуск"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be **public**. Please use fictional examples only.
+        Отзыв будет **публичным**. Не указывайте имена, ключи, переписки, ссылки из терминала и пути к файлам.
+  - type: dropdown
+    id: method
+    attributes:
+      label: What did you try? / Что попробовали?
+      options:
+        - Browser demo / Демо на сайте
+        - Windows installer / Установщик Windows
+        - From source / Запуск из исходников
+        - Markdown
+        - MCP · Codex
+        - MCP · Claude Code
+        - MCP · Claude Desktop
+        - Other / Другое
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Did the new chat pick up the task? / Удалось продолжить задачу?
+      options:
+        - "Yes / Да"
+        - "Partly / Частично"
+        - "No / Нет"
+        - Stuck before handoff / Не удалось дойти до передачи
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: What happened? / Что получилось или помешало?
+      description: One concrete detail helps. Достаточно одного наблюдения.
+      placeholder: The chat remembered the book ID but missed the test. / Чат запомнил ISBN, но упустил проверку импорта.
+    validations:
+      required: true
