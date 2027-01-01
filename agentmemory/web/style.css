@@ -11,7 +11,7 @@ button:disabled{opacity:.48;cursor:default}
 svg{flex-shrink:0}
 aside{background:#131e35;color:#c4cde1;display:flex;flex-direction:column;padding:0 16px;min-width:0}
 header{height:80px;color:#fff;font-size:19px;font-weight:650;letter-spacing:-.65px;padding:0 4px}
-header svg{color:#78e3cd}
+header img{border-radius:9px}
 .side{margin-top:22px}
 .sideTitle{color:#9eabc4;letter-spacing:1.45px;text-transform:uppercase;font-size:11px;font-weight:700;padding-left:10px;justify-content:space-between}
 aside button:not(:disabled):hover,nav button.active{background:#273651;color:white}

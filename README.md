@@ -4,7 +4,7 @@
 
 AgentMemory keeps a local notebook for each project. Select the entries you want another agent to see, review the Markdown and paste it into Codex, Claude Code, Cursor or any text-based assistant.
 
-[Русская инструкция](docs/ru.md) · [MCP setup](docs/mcp.md) · [Example handoff](docs/example.md) · **v0.2.0 preview** · Python 3.10+
+[Русская инструкция](docs/ru.md) · [MCP setup](docs/mcp.md) · [Example handoff](docs/example.md) · **v0.3.0** · Python 3.10+
 
 ![AgentMemory dashboard showing a fictional reading app and its handoff preview](docs/dashboard.png)
 
@@ -85,4 +85,4 @@ The transport test runs with Python 3.11+ and the optional MCP SDK. To report a 
 
 ## License
 
-No license has been granted for this preview.
+[MIT](LICENSE) © 2027 serg8989. Bundled dependencies retain their respective licenses.

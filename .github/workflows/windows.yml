@@ -1,0 +1,38 @@
+name: Windows installer
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-2025
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Build per-user installer
+        run: ./packaging/build.ps1
+      - name: Install and test on a clean runner
+        shell: pwsh
+        run: |
+          $dest = Join-Path $env:RUNNER_TEMP 'Test Install'
+          $setup = Get-Item 'dist/*-Setup.exe'
+          $p = Start-Process $setup.FullName -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$dest`"" -Wait -PassThru -WindowStyle Hidden
+          if ($p.ExitCode) { throw 'Installation failed' }
+          $env:AGENTMEMORY_HOME = Join-Path $env:RUNNER_TEMP 'memory-test'
+          & "$dest\python.exe" -I -X utf8 -m agentmemory --version
+          if ($LASTEXITCODE) { throw 'Runtime failed' }
+          & "$dest\python.exe" -I -X utf8 -c "import runpy;runpy.run_path('packaging/smoke.py',run_name='__main__')"
+          if ($LASTEXITCODE) { throw 'Installed app test failed' }
+          $p = Start-Process "$dest\unins000.exe" -ArgumentList '/VERYSILENT /NORESTART' -Wait -PassThru -WindowStyle Hidden
+          if ($p.ExitCode -or !(Test-Path "$env:AGENTMEMORY_HOME\memory.sqlite3")) { throw 'Uninstall check failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AgentMemory-Windows-x64
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 10
