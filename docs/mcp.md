@@ -22,6 +22,12 @@ Each workspace gets a dedicated project named after its folder with a short hash
 
 Restart the clients after configuration. Do not grant trust to unfamiliar scripts. The generated settings reference the local Python interpreter, bridge, workspace and storage directory. They do not contain API credentials.
 
+## Optional Claude Desktop chat
+
+For regular desktop chats, first run `connect` in the chosen workspace. In Claude Desktop's local MCP server settings, open the desktop configuration. Copy only the `agentmemory` entry from the generated `.mcp.json` into the existing `mcpServers` object. Preserve other servers. In the copied argument list change the single value `"claude"` immediately following `"mcp"` to `"desktop"`. Leave the original project files alone. Quit and reopen the desktop application.
+
+Desktop exposes only `recall_memory` and `save_memory` for the workspace in that configuration. Ask Claude to use a tool and review the approval prompt. The connector is available across desktop chats. There is no automatic capture of ordinary chat replies. Pausing the linked workspace also pauses these two tools.
+
 ## What runs
 
 - **Stop** calls the local stdio tool `capture_turn` with the final assistant response and event metadata. A duplicate event is ignored. Codex uses the turn ID, Claude Code uses identical text within one session. The hook skips empty responses, common credential patterns, text containing `[no-memory]`, locations outside the workspace and nested Git checkouts. Up to 4,000 characters are stored as a note. Event deduplication uses a digest. No transcript files are opened.

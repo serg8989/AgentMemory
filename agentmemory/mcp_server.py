@@ -10,12 +10,14 @@ from . import __version__, integration, store
 def build(root, client):
     server = MCPServer("agentmemory", version=__version__, log_level="WARNING")
 
-    @server.tool(structured_output=False)
     def capture_turn(cwd: str, session: str, message: str | None, turn: str = "") -> str:
         """Reserved for the client's Stop hook. Do not invoke manually."""
         with closing(store.connect()) as db, db:
             integration.capture(db, root, client, cwd, session, message, turn)
         return "{}"
+
+    if client != "Claude Desktop":
+        server.tool(structured_output=False)(capture_turn)
 
     @server.tool(structured_output=False)
     def recall_memory(query: str = "", limit: int = 8) -> str:

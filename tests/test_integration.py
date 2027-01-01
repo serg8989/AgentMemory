@@ -149,10 +149,24 @@ class TransportTest(unittest.IsolatedAsyncioTestCase):
                         self.assertFalse(result.is_error)
                         self.assertEqual(result.content[0].text.count("Результат codex"), 1)
                         self.assertEqual(result.content[0].text.count("Результат claude"), int(client=="claude"))
+            desktop_args = list(settings["args"])
+            desktop_args[desktop_args.index("claude")] = "desktop"
+            desktop = StdioServerParameters(command=settings["command"], args=desktop_args, cwd=root)
+            async with stdio_client(desktop) as (reader, writer):
+                async with ClientSession(reader, writer) as session:
+                    await session.initialize()
+                    tools = {tool.name for tool in (await session.list_tools()).tools}
+                    self.assertEqual(tools, {"recall_memory", "save_memory"})
+                    data = await session.call_tool("recall_memory", {"query": "Результат codex"})
+                    self.assertIn("Результат codex", data.content[0].text)
+                    saved = await session.call_tool("save_memory", {"kind": "note", "body": "Chat reply"})
+                    self.assertFalse(saved.is_error)
             restore = json.loads((root / ".codex/hooks.json").read_bytes())["hooks"]["SessionStart"][0]["hooks"][0]
             event = {"hook_event_name": "SessionStart", "cwd": str(root)}
             proc = subprocess.run(restore["command"], shell=True, input=json.dumps(event).encode(),
                                   capture_output=True, cwd=root, check=True, timeout=10)
             text = json.loads(proc.stdout)["hookSpecificOutput"]["additionalContext"]
             self.assertIn("Результат claude", text)
+            self.assertIn("Chat reply", text)
+            self.assertIn("Claude Desktop", text)
             self.assertIn("Unit test", text)
