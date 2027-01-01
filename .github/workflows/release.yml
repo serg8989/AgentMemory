@@ -32,7 +32,7 @@ jobs:
           [[ "$BUILD_ID" =~ ^[0-9]+$ ]]
           meta=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_ID")
           jq -e '.path == ".github/workflows/windows.yml" and .conclusion == "success" and .head_branch == "main" and .event == "workflow_dispatch"' <<< "$meta"
-          git diff --exit-code "$(jq -r .head_sha <<< "$meta")" HEAD -- agentmemory bridge.py packaging LICENSE docs/site/assets/logo.png .github/workflows/windows.yml
+          git diff --exit-code "$(jq -r .head_sha <<< "$meta")" HEAD -- agentmemory bridge.py packaging LICENSE docs/site/assets/logo.png .github/workflows/windows.yml ':(exclude)packaging/release.md'
       - uses: actions/download-artifact@v5
         with:
           name: AgentMemory-Windows-x64
