@@ -1,0 +1,55 @@
+name: Publish verified installer
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful Windows installer run ID
+        required: true
+        type: string
+      checksum:
+        description: SHA-256 printed in the build log
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Validate build and source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_ID: ${{ inputs.run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$BUILD_ID" =~ ^[0-9]+$ ]]
+          meta=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_ID")
+          jq -e '.path == ".github/workflows/windows.yml" and .conclusion == "success" and .head_branch == "main" and .event == "workflow_dispatch"' <<< "$meta"
+          git diff --exit-code "$(jq -r .head_sha <<< "$meta")" HEAD -- agentmemory bridge.py packaging LICENSE docs/site/assets/logo.png .github/workflows/windows.yml
+      - uses: actions/download-artifact@v5
+        with:
+          name: AgentMemory-Windows-x64
+          path: dist
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.run_id }}
+      - name: Verify and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ inputs.checksum }}
+        run: |
+          set -euo pipefail
+          version=$(python -m agentmemory --version)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
+          file="AgentMemory-$version-Windows-x64-Setup.exe"
+          cd dist
+          echo "$EXPECTED  $file" | sha256sum --check
+          printf '%s  %s\n' "$EXPECTED" "$file" > SHA256SUMS.txt
+          gh release create "v$version" "$file" SHA256SUMS.txt --target "$GITHUB_SHA" --title "AgentMemory v$version" --notes-file "../packaging/release.md" --latest
