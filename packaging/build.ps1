@@ -10,9 +10,12 @@ if ((Get-FileHash $archive).Hash -ne '52b9775fe08eb7344068fb2ea161482cd78fdccbbe
     throw 'Unexpected Python archive hash'
 }
 Expand-Archive -LiteralPath $archive -DestinationPath $stage
-@('python314.zip','.','packages') | Set-Content "$stage\python314._pth" -Encoding ascii
-python -m pip install --disable-pip-version-check --only-binary=:all: --no-compile --target "$stage\packages" 'mcp==2.3.0'
+# Process the bundled pywin32.pth so MCP can resolve pywintypes and its DLLs.
+@('python314.zip','.','Lib\site-packages','import site') | Set-Content "$stage\python314._pth" -Encoding ascii
+python -m pip install --disable-pip-version-check --only-binary=:all: --no-compile --target "$stage\Lib\site-packages" 'mcp==2.3.0'
 if ($LASTEXITCODE) { throw 'Dependency installation failed' }
+& "$stage\python.exe" -B -I -X utf8 -c "import pywintypes; from mcp.server.mcpserver import MCPServer"
+if ($LASTEXITCODE) { throw 'MCP dependency check failed' }
 # Only allow tracked app code, the runtime assets and license files into the package.
 $tracked = git ls-files -- agentmemory bridge.py LICENSE docs/site/assets/logo.png packaging/AgentMemory.ico
 foreach ($file in $tracked) {
