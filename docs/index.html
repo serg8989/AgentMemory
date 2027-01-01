@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentMemory · Project memory for coding agents</title>
+<meta name="description" content="Keep decisions and tasks on your machine. Carry context between Codex and Claude with Markdown or a local MCP server. Open source under MIT.">
+<meta property="og:title" content="AgentMemory · Pick up where you left off">
+<meta property="og:description" content="Try a coding handoff in your browser. Select project notes and take them to the next chat.">
+<meta property="og:image" content="https://serg8989.github.io/AgentMemory/dashboard.png">
+<link rel="icon" href="site/assets/logo.png">
+<link rel="stylesheet" href="site/launch.css">
+<script defer src="site/launch.js"></script>
+</head>
+<body>
+<header><nav class="wrap">
+<a href="./" class="brand"><img width="48" height="48" src="site/assets/logo.png" alt="">AgentMemory</a>
+<a class="optional" href="#setup" data-ru="Установка">Install</a>
+<a href="https://github.com/serg8989/AgentMemory">GitHub ↗</a>
+<button id="lang" aria-label="Change language">RU</button>
+</nav></header>
+<main>
+<div class="wrap hero">
+<section>
+<div class="eyebrow"><i></i> v0.3.0 &nbsp; / &nbsp; MIT &nbsp; / &nbsp; <span data-ru="Локальная память">Local storage</span></div>
+<h1><span data-ru="Смени агента.">Switch agents.</span><br><em data-ru="Сохрани контекст.">Keep context.</em></h1>
+<p class="intro" data-ru="Собери решения и открытые задачи в одном месте. Передай их из Codex в Claude и обратно через Markdown или локальный MCP-сервер.">Keep project decisions and open tasks in one place. Take them from Codex to Claude and back with Markdown or a local MCP server.</p>
+<div class="buttons">
+<a class="primary" href="https://github.com/serg8989/AgentMemory/releases/download/v0.3.0/AgentMemory-0.3.0-Windows-x64-Setup.exe"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 2l7-1v6.5H0zm8-1L16 0v7.5H8zM0 8.5h7V15l-7-1zm8 0h8V16l-8-1z"/></svg><span data-ru="Скачать для Windows">Download for Windows</span></a>
+<a class="secondary" href="#setup" data-ru="Другие ОС">macOS &amp; Linux</a>
+</div>
+<small><span data-ru="Windows x64 · без подписи · ">Windows x64 · unsigned · </span><a href="https://github.com/serg8989/AgentMemory/releases/tag/v0.3.0" data-ru="Релиз и SHA-256">Release notes &amp; SHA-256</a></small>
+</section>
+<section class="demo" aria-labelledby="demoTitle">
+<div class="demoTop"><strong id="demoTitle" data-ru="Попробуй в браузере">Try a handoff</strong><span>Orbit / <span data-ru="Демо">Demo</span></span></div>
+<p data-ru="Выбери, что попадёт в следующий чат.">Choose what the next chat should know.</p>
+<div id="options">
+<label><input type="checkbox" checked><span class="tag" data-ru="Решение">Decision</span><span data-ru="Использовать ISBN как код книги.">Use ISBN as the book ID.</span></label>
+<label><input type="checkbox" checked><span class="tag" data-ru="Задача">Task</span><span data-ru="Проверить повторный импорт.">Test duplicate imports.</span></label>
+<label><input type="checkbox"><span class="tag" data-ru="Заметка">Note</span><span data-ru="Демо работает без сети.">The demo works offline.</span></label>
+</div>
+<div class="sheet"><div><b>MARKDOWN</b><span id="counter"></span></div><pre id="preview" aria-live="polite"></pre></div>
+<button id="copy" data-ru="Скопировать контекст">Copy context</button>
+<small id="status" role="status" data-ru="Только вымышленные записи. Данные никуда не отправляются.">Sample data only. No messages are sent.</small>
+</section>
+</div>
+<div class="light">
+<section class="wrap showcase">
+<div><div class="eyebrow" data-ru="Рабочая область">Inside the app</div>
+<h2 data-ru="Что оставить для следующего чата?">What stays in the next chat?</h2>
+<p data-ru="Выбери нужные записи, проверь сводку и скопируй её в новый диалог. Завершённые задачи в сводку не попадают.">Select the entries you need, review the preview and paste it into a fresh conversation. Completed tasks stay out of the handoff.</p>
+<a class="link" href="dashboard.png" data-ru="Открыть скриншот ↗">View full screenshot ↗</a>
+</div>
+<a href="dashboard.png"><img width="1376" height="926" loading="lazy" src="dashboard.png" alt="AgentMemory dashboard with the Orbit demo project and Markdown preview"></a>
+</section>
+<section id="setup" class="wrap">
+<h2 data-ru="Начни с демопроекта">Start with the demo</h2>
+<div class="setup">
+<div><h3>Windows x64</h3><p data-ru="Запусти установщик. Открой AgentMemory через «Пуск» и выбери «Открыть демо». Python и MCP входят в сборку.">Run the installer. Open AgentMemory from Start, then choose Try demo. Python and the MCP SDK are bundled.</p>
+<a class="link" id="guide" href="https://github.com/serg8989/AgentMemory#run-locally" data-ru="Инструкция на русском ↗">Setup guide ↗</a></div>
+<div><h3 data-ru="Из исходников · Python 3.10+">From source · Python 3.10+</h3>
+<pre>git clone https://github.com/serg8989/AgentMemory.git
+cd AgentMemory
+python3 -m agentmemory ui</pre>
+<p data-ru="Для ручной передачи не нужны API-ключ и сторонние пакеты.">Manual handoffs require no API key or third-party packages.</p></div>
+</div>
+<div class="setup more">
+<div><h3 data-ru="Когда включать MCP">When to enable MCP</h3><p data-ru="Codex и Claude Code могут сохранять ответы автоматически после настройки хуков. В чате Claude Desktop попроси прочитать или сохранить заметку.">Codex and Claude Code can save replies automatically after hook setup. In Claude Desktop chat, ask to read or save a note.</p><a class="link" href="https://github.com/serg8989/AgentMemory/blob/main/docs/mcp.md" data-ru="Подключение MCP ↗">MCP instructions ↗</a></div>
+<div><h3 data-ru="Что происходит с данными">Where data goes</h3><p data-ru="Записи хранятся локально в SQLite без шифрования. Восстановленный контекст может попасть к провайдеру модели. Не сохраняй секреты. Для остановки обмена нажми «Пауза».">Notes are stored locally in plain SQLite. Restored context can reach your model provider. Keep secrets out of notes. Use Pause to stop the integration.</p></div>
+</div>
+</section></div>
+<section class="wrap feedback">
+<div><div class="eyebrow" data-ru="Ищем первых пользователей">First testers wanted</div>
+<h2 data-ru="Удалось продолжить задачу?">Did your next chat pick up the task?</h2>
+<p data-ru="Попробуй демопроект и расскажи, где возникли сложности. Достаточно пары строк без личных данных.">Try the sample and tell us where you got stuck. A couple of lines with fictional examples is plenty.</p></div>
+<a class="primary" href="https://github.com/serg8989/AgentMemory/issues/1" data-ru="Оставить отзыв на GitHub ↗">Share feedback on GitHub ↗</a>
+</section>
+</main>
+<footer class="wrap"><span>AgentMemory · serg8989</span><a href="https://github.com/serg8989/AgentMemory/blob/main/LICENSE">MIT License</a></footer>
+</body></html>

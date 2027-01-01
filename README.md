@@ -1,14 +1,33 @@
-# AgentMemory
+<p align="center"><img src="docs/site/assets/logo.png" alt="" width="96"></p>
+<h1 align="center">AgentMemory</h1>
+<p align="center"><strong>Switch coding agents without explaining the project again.</strong></p>
+<p align="center">
+  <a href="https://serg8989.github.io/AgentMemory/">Interactive demo</a> ·
+  <a href="https://github.com/serg8989/AgentMemory/releases/tag/v0.3.0">Windows installer</a> ·
+  <a href="docs/ru.md">Русская инструкция</a> ·
+  <a href="docs/mcp.md">MCP setup</a> ·
+  <a href="https://github.com/serg8989/AgentMemory/issues/1">Give feedback</a>
+</p>
 
-**Carry decisions and unfinished tasks from one coding session to the next.**
+Keep decisions, notes and unfinished tasks in a local SQLite notebook. Start with a Markdown handoff, then enable a local MCP server for the project you choose.
 
-AgentMemory keeps a local notebook for each project. Select the entries you want another agent to see, review the Markdown and paste it into Codex, Claude Code, Cursor or any text-based assistant.
+| Workflow | What happens |
+| --- | --- |
+| Codex and Claude Code | After approval, hooks save final replies and restore recent context in new sessions. |
+| Claude Desktop chat | Ask Claude to recall a decision or save a note using MCP tools. |
+| Cursor and other text-based assistants | Review and paste a [Markdown handoff](docs/example.md). |
 
-[Русская инструкция](docs/ru.md) · [MCP setup](docs/mcp.md) · [Example handoff](docs/example.md) · **v0.3.0** · Python 3.10+
+**First testers wanted.** Try the sample project, share two entries with a fresh chat and [tell us how it went](https://github.com/serg8989/AgentMemory/issues/1). Fictional data is enough.
 
 ![AgentMemory dashboard showing a fictional reading app and its handoff preview](docs/dashboard.png)
 
 ## Run locally
+
+### Windows x64
+
+Download the [v0.3.0 installer and checksum](https://github.com/serg8989/AgentMemory/releases/tag/v0.3.0). The unsigned installer bundles Python and the MCP SDK. It installs for the current user. Launch **AgentMemory** from Start and choose **Try demo**. Your notebook stays in your profile when you uninstall.
+
+### From source · Python 3.10+
 
 From a checkout of this repository, run the following commands.
 
@@ -24,14 +43,20 @@ The dashboard opens in your browser. Keep the terminal open and press **Ctrl+C**
 
 ## Optional automatic memory for Codex and Claude Code
 
-From the AgentMemory checkout, run these commands to enable memory for this folder only.
+For a source installation, run these commands from the AgentMemory checkout to enable memory for this folder only.
 
 ```sh
 python -m pip install -r requirements-mcp.txt
 python -m agentmemory connect
 ```
 
-Open this folder in each client. Review and approve the local server and hooks before testing. The **Stop** hook sends the final assistant message to the local MCP server. **SessionStart** passes recent project history to the next session, which can share it with the other model provider. Pause both directions from the dashboard or run `python -m agentmemory pause`.
+With the Windows installer, use PowerShell in your chosen project instead. Check that the generated settings will stay out of version control before committing any files.
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\AgentMemory\python.exe" -I -X utf8 -m agentmemory connect
+```
+
+Open the project in each client. Review and approve the local server and hooks before testing. The **Stop** hook sends the final assistant message to the local MCP server. **SessionStart** passes recent project history to the next session, which can share it with the other model provider. Pause both directions from the dashboard or run `python -m agentmemory pause` from the source checkout.
 
 Read [the setup and privacy guide](docs/mcp.md) before enabling this for sensitive work. The manual dashboard and CLI still use only the Python standard library.
 
