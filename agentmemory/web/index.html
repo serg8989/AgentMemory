@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentMemory</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<aside>
+  <header><svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="m3 11 15-8 15 8-15 8Z" fill="currentColor"/><path d="m3 17 15 8 15-8M3 23l15 8 15-8"/></svg>AgentMemory</header>
+  <section class="side">
+    <div class="sideTitle"><span data-i="projects"></span><button id="newProject" data-icon="plus" data-tip="newProject"></button></div>
+    <nav id="projects"></nav>
+    <button id="sample" data-icon="box" data-i="sample"></button>
+  </section>
+  <footer><div><i></i><span data-i="local"></span></div><button id="lang"></button></footer>
+</aside>
+<main>
+  <div class="bar"><span class="crumb" data-icon="folder" data-i="workspace"></span>
+    <button id="refresh" data-icon="refresh" data-tip="refresh"></button>
+    <label class="search" data-icon="search"><input type="search" id="search"><kbd>Ctrl K</kbd></label>
+  </div>
+  <div id="welcome" hidden>
+    <div class="hero" data-icon="layers"></div>
+    <h1 data-i="welcome"></h1><p data-i="intro"></p>
+    <div class="row"><button class="primary" id="start" data-icon="plus" data-i="newProject"></button><button id="try" class="outline" data-i="sample"></button></div>
+  </div>
+  <div id="workspace" hidden>
+    <div class="heading"><h1 id="title"></h1><button id="newEntry" class="primary" data-icon="plus" data-i="newEntry"></button></div>
+    <div class="grid">
+      <section class="stream">
+        <div id="filters"></div>
+        <div id="list"></div>
+      </section>
+      <section class="panel">
+        <h2 data-icon="send" data-i="handoff"></h2>
+        <p data-i="hint"></p>
+        <div class="selection"><span id="count"></span><button id="select"></button></div>
+        <pre id="preview" tabindex="0"></pre>
+        <button id="copy" class="primary" data-icon="copy" data-i="copy"></button>
+        <button id="save" data-icon="download">Markdown (.md)</button>
+      </section>
+    </div>
+  </div>
+</main>
+<dialog id="projectDialog"><form id="projectForm">
+  <h2 data-i="newProject"></h2>
+  <label><span data-i="name"></span><input id="name" required maxlength="64" autofocus></label>
+  <div class="actions"><button type="button" data-i="cancel"></button><button class="primary" data-i="create"></button></div>
+</form></dialog>
+<dialog id="entryDialog"><form id="entryForm">
+  <h2 id="editorTitle"></h2>
+  <div class="row" id="metadata">
+    <label><span data-i="type"></span><select id="kind"><option value="decision" data-i="decision"></option><option value="task" data-i="task"></option><option value="note" data-i="note"></option></select></label>
+    <label><span data-i="author"></span><input id="author" list="authors" maxlength="40" required></label>
+    <datalist id="authors"><option>Me</option><option>Codex</option><option>Claude Code</option><option>Cursor</option></datalist>
+  </div>
+  <label><span data-i="content"></span><textarea rows="6" id="body" required maxlength="8000" autofocus></textarea></label>
+  <p data-i="privacy"></p>
+  <div class="actions"><button type="button" data-i="cancel"></button><button class="primary" data-i="save"></button></div>
+</form></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
