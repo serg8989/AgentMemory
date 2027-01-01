@@ -2,6 +2,11 @@
 const $ = id => document.getElementById(id);
 let lang = sessionStorage.lang || (navigator.language.startsWith('ru') ? 'ru' : 'en');
 const labels = {
+  auto:['MCP enabled locally · Saving requires client approval','MCP включён локально · Нужны разрешения в клиентах'],
+  paused:['MCP paused · Saving and recall are off','MCP на паузе · Запись и чтение отключены'],
+  pause:['Pause','Пауза'], resume:['Resume','Возобновить'],
+  resumeConfirm:['Allow both clients to save final replies and read project history again?',
+    'Разрешить обоим клиентам снова сохранять ответы и читать историю проекта?'],
   projects:['Projects','Проекты'], newProject:['New project','Новый проект'],
   sample:['Try demo','Открыть демо'], local:['Local storage','На устройстве'],
   workspace:['Workspace','Рабочая область'], refresh:['Refresh','Обновить'],
@@ -140,6 +145,13 @@ function render() {
   }));
   if (!p) return;
   $('title').textContent = p.name;
+  $('automation').hidden = p.automatic == null;
+  $('automation').classList.toggle('paused', !p.automatic);
+  $('autoStatus').textContent = t(p.automatic ? 'auto' : 'paused');
+  $('autoToggle').textContent = t(p.automatic ? 'pause' : 'resume');
+  $('autoToggle').onclick = () => {
+    if (p.automatic || confirm(t('resumeConfirm'))) update(p.automatic ? 'pause' : 'resume');
+  };
   renderList();
   preview();
 }
@@ -241,6 +253,10 @@ $('projectForm').onsubmit = async e => {
 document.querySelectorAll('dialog button[type=button]').forEach(b => b.onclick = () => b.closest('dialog').close());
 $('sample').onclick = $('try').onclick = () => update('demo');
 $('refresh').onclick = () => update('load');
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && !document.querySelector('dialog[open]') &&
+      state.projects.some(p => p.id === state.project && p.automatic != null)) update('load');
+});
 $('lang').onclick = () => {
   sessionStorage.lang = lang = lang === 'ru' ? 'en' : 'ru';
   translate();

@@ -32,6 +32,9 @@ footer i{width:7px;height:7px;background:#6bdec3;box-shadow:0 0 0 4px #6bdec314;
 kbd{font:11px "Segoe UI",sans-serif;border:1px solid var(--line);border-radius:4px;padding:1px 5px;white-space:nowrap}
 #workspace{margin:32px auto 50px;width:92%;max-width:1420px}
 .heading,.selection{justify-content:space-between}
+#automation{display:flex;gap:12px;justify-content:space-between;align-items:center;background:#e7f7f2;color:#075e50;font-size:13px;border-radius:9px;margin-top:16px;padding:6px 12px}
+#automation.paused{background:#eceff5;color:#495775}
+#autoToggle{flex-shrink:0;border:1px solid currentColor;font-size:12px;padding:5px 10px}
 h1,h2,p{margin:0}
 h1{font-size:clamp(25px,2.3vw,36px);letter-spacing:-1.1px;line-height:1.22;overflow-wrap:anywhere}
 h2{font-size:18px;letter-spacing:-.35px}

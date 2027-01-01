@@ -11,3 +11,8 @@ build/
 .idea/
 .vscode/
 handoff*.md
+# Generated client settings contain machine-local absolute paths.
+/.codex/config.toml
+/.codex/hooks.json
+/.claude/settings.local.json
+/.mcp.json

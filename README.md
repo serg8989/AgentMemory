@@ -4,7 +4,7 @@
 
 AgentMemory keeps a local notebook for each project. Select the entries you want another agent to see, review the Markdown and paste it into Codex, Claude Code, Cursor or any text-based assistant.
 
-[Русская инструкция](docs/ru.md) · [Example handoff](docs/example.md) · **v0.1.0 preview** · Python 3.10+ · Standard library only
+[Русская инструкция](docs/ru.md) · [MCP setup](docs/mcp.md) · [Example handoff](docs/example.md) · **v0.2.0 preview** · Python 3.10+
 
 ![AgentMemory dashboard showing a fictional reading app and its handoff preview](docs/dashboard.png)
 
@@ -22,6 +22,19 @@ Windows users can also double-click **Start AgentMemory.cmd** in the project fol
 
 The dashboard opens in your browser. Keep the terminal open and press **Ctrl+C** there to stop. For manual browser launch, run `python -m agentmemory ui --no-browser` and open the private URL printed in your terminal.
 
+## Optional automatic memory for Codex and Claude Code
+
+From the AgentMemory checkout, run these commands to enable memory for this folder only.
+
+```sh
+python -m pip install -r requirements-mcp.txt
+python -m agentmemory connect
+```
+
+Open this folder in each client. Review and approve the local server and hooks before testing. The **Stop** hook sends the final assistant message to the local MCP server. **SessionStart** passes recent project history to the next session, which can share it with the other model provider. Pause both directions from the dashboard or run `python -m agentmemory pause`.
+
+Read [the setup and privacy guide](docs/mcp.md) before enabling this for sensitive work. The manual dashboard and CLI still use only the Python standard library.
+
 ## Try a handoff
 
 1. Choose **Try demo** for a fictional reading app, or create a project and add a decision, task or note.
@@ -29,7 +42,7 @@ The dashboard opens in your browser. Keep the terminal open and press **Ctrl+C**
 3. Review **Context handoff**. Choose **Copy context** or download the Markdown file.
 4. Paste it into your next session with a specific request, such as “Read these decisions and propose a test for the first open task.”
 
-The demo starts with all sample entries selected. Your own projects start with an empty selection. Changing projects resets the selection. The author is a label you provide. AgentMemory does not connect to your agent accounts or read their logs.
+The demo starts with all sample entries selected. Your own projects start with an empty selection. Changing projects resets the selection. Checkboxes control manual exports only. A linked workspace has a separate pause button for automatic memory.
 
 ## Use the CLI
 
@@ -68,7 +81,7 @@ Set `AGENTMEMORY_HOME` to choose another directory. Keep it outside version-cont
 
 Run `python -m unittest discover -s tests -v` for the storage, CLI and HTTP tests. Tests use temporary data. For UI changes, follow the [browser checklist](docs/testing.md).
 
-This early version focuses on manual handoffs. There is no background capture, automated chat import, cloud sync or model inference. To report a bug, [open an issue](https://github.com/serg8989/AgentMemory/issues/new) using fictional data. Omit private launch URLs and real handoffs.
+The transport test runs with Python 3.11+ and the optional MCP SDK. To report a bug, [open an issue](https://github.com/serg8989/AgentMemory/issues/new) using fictional data. Omit local configuration files, private launch URLs and real handoffs.
 
 ## License
 

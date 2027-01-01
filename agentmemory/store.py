@@ -37,6 +37,12 @@ def connect():
             created TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
         );
         CREATE INDEX IF NOT EXISTS by_project ON entries(project,id);
+        CREATE TABLE IF NOT EXISTS workspaces (
+            key TEXT PRIMARY KEY, project INTEGER UNIQUE NOT NULL REFERENCES projects(id),
+            enabled INTEGER NOT NULL DEFAULT 1);
+        CREATE TABLE IF NOT EXISTS captures (
+            event TEXT PRIMARY KEY, entry INTEGER UNIQUE NOT NULL
+            REFERENCES entries(id) ON DELETE CASCADE);
     """)
     return db
 
@@ -60,7 +66,8 @@ def identifier(value):
 
 def projects(db):
     return [dict(p) for p in db.execute("""
-        SELECT p.id, p.name, count(e.id) AS total FROM projects p
+        SELECT p.id, p.name, w.enabled AS automatic, count(e.id) AS total FROM projects p
+        LEFT JOIN workspaces w ON p.id=w.project
         LEFT JOIN entries e ON p.id=e.project GROUP BY p.id ORDER BY p.id DESC
     """)]
 

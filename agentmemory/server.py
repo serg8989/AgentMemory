@@ -24,6 +24,10 @@ def dispatch(db, data):
         pid = store.create(db, data.get("name"))
     elif op == "demo":
         pid = store.demo(db)
+    elif op in ("pause", "resume"):
+        if not db.execute("UPDATE workspaces SET enabled=? WHERE project=?",
+                          (int(op == "resume"), store.identifier(pid))).rowcount:
+            raise ValueError("No linked workspace")
     elif op == "add":
         store.add(db, pid, data.get("kind"), data.get("body"), data.get("author"))
     elif op in ("edit", "delete", "done", "reopen"):
